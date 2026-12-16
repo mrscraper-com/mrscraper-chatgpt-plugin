@@ -1,14 +1,14 @@
 ---
 name: mrscraper
 description: |
-  Connect, authenticate, route, and troubleshoot MrScraper MCP, and check account usage with the status tool. For a known public URL, retrieve HTML, Markdown, a screenshot, brand data, or structured JSON with mrscraper-fetch; use mrscraper-serp for query-first discovery through web search.
+  Connect, authenticate, route, and troubleshoot MrScraper MCP, and check account usage with the status tool. For a known public URL, retrieve HTML, Markdown, a screenshot, brand data, or structured JSON with mrscraper-fetch; use mrscraper-web-search for query-first discovery through web search.
 ---
 
 # MrScraper MCP
 
 Use this skill for connection and authentication checks, tool selection, shared
 response handling, account status, and troubleshooting. Load the focused fetch
-or SERP skill for page retrieval and web search.
+or web-search skill for page retrieval and web search.
 
 MrScraper MCP has six scraping and search tools, plus account status:
 
@@ -80,7 +80,7 @@ MrScraper. If it fails, report the error and do not claim setup is complete.
 | Capture what a page looks like | [mrscraper-fetch](../mrscraper-fetch/SKILL.md) with getScreenshot, or scrapeHtml with a screenshot when the HTML is needed too |
 | Extract specific fields from a page as JSON | [mrscraper-fetch](../mrscraper-fetch/SKILL.md) with scrapeJson, or local extraction from retrieved content |
 | Get a website's colors, typography, logos, and social links | [mrscraper-fetch](../mrscraper-fetch/SKILL.md) with scrapeBrand |
-| Discover relevant pages from a web search query | [mrscraper-serp](../mrscraper-serp/SKILL.md) with webSearch, then retrieve selected pages |
+| Discover relevant pages from a web search query | [mrscraper-web-search](../mrscraper-web-search/SKILL.md) with webSearch, then retrieve selected pages |
 | Check the plan, token usage, or remaining tokens | status |
 
 ### Retrieve first, extract locally
@@ -194,8 +194,8 @@ account usage, not the progress of a request.
   inputs, start a new session or reconnect so it loads the current tools.
 - Page incomplete or missing dynamic content: load mrscraper-fetch and revise
   page-loading inputs deliberately.
-- Search results weak: load mrscraper-serp and refine the query, country, or
-  number of results.
+- Search results weak: load mrscraper-web-search and refine the query,
+  country, or number of results.
 
 ## Limits
 
