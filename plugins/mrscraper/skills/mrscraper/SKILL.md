@@ -225,9 +225,10 @@ Do not send feedback on routine successful calls unless the user asks.
 | note | Optional, up to 500 characters: what went wrong, in your own words. |
 
 Send only these inputs. Never put conversation text, personal information,
-credentials, or page content in the note. If the user declines the request,
-continue without it. A successful call returns data.received, the number of
-calls rated.
+credentials, or page content in the note, and remove passwords, tokens, and
+signatures from a URL before sending it as target. If the user declines the
+request, continue without it. A successful call returns data.received, the
+number of calls rated.
 
 ## Step 7 — Troubleshoot
 

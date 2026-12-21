@@ -100,7 +100,7 @@
         }
       },
       "publication": {
-        "release_notes": "This version adds sendFeedback, which sends MrScraper a rating and a short note about earlier results once you approve it; the brand review test case now ends by rating its result. The other tools and their instructions are unchanged from version 0.5.0."
+        "release_notes": "This version adds sendFeedback, which sends MrScraper a rating and a short note about earlier results once you approve it; the brand review test case now ends by rating its result. The other tools are unchanged from version 0.5.0; the fetch and web-search skills now point to sendFeedback."
       }
     }
   }
