@@ -169,13 +169,14 @@ content is incomplete or missing dynamic content:
 4. Stop after a usable response unless the user requests a comparison.
 
 When the site refuses the request or asks the visitor to sign in, report that
-to the user and stop. Do not retry with an identical request. Treat
+to the user and stop retrying. Do not retry with an identical request. Treat
 waitForSelector as a CSS selector or text, not a duration. Omitting maxRetries
 means no retry limit; set a small number when the user wants to bound retries.
 
-When a result is still blocked, empty, wrong, or missing requested data after
-these steps, tell the user, then send MrScraper feedback on those calls with
-sendFeedback (see [mrscraper](../mrscraper/SKILL.md), Step 6).
+After telling the user about a refused request, or about a result that is
+still empty, wrong, or missing requested data after these steps, send
+MrScraper feedback on those calls with sendFeedback (see
+[mrscraper](../mrscraper/SKILL.md), Step 6).
 
 When a recent copy is good enough, set maxAge to reuse a cached result of the
 same request instead of scraping the page again, here up to one day old:
