@@ -1,6 +1,6 @@
 {
   "name": "mrscraper",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Search the web and read public pages as Markdown, HTML, or screenshots, and check MrScraper account usage.",
   "author": {
     "name": "MrScraper",
@@ -23,7 +23,7 @@
   "interface": {
     "displayName": "MrScraper",
     "shortDescription": "Search and read the web",
-    "longDescription": "MrScraper brings live web data into your conversation. Search the web for sources, read any public page as clean Markdown or HTML, capture a screenshot, and check your MrScraper account usage. Use it to research companies, compare products, follow the news, or read documentation.\n\nMrScraper reads a page only when you ask, works with publicly accessible pages, and does not sign in to websites. A MrScraper account and an OAuth connection are required. The plugin does not schedule recurring jobs or send notifications.",
+    "longDescription": "MrScraper brings live web data into your conversation. Search the web for sources, read any public page as clean Markdown or HTML, capture a screenshot, and check your MrScraper account usage. Use it to research companies, compare products, follow the news, or read documentation.\n\nMrScraper reads a page only when you ask, works with publicly accessible pages, and does not sign in to websites. When a result is blocked, empty, or wrong, it can send MrScraper feedback about it once you approve. A MrScraper account and an OAuth connection are required. The plugin does not schedule recurring jobs or send notifications.",
     "developerName": "MrScraper",
     "category": "Productivity",
     "capabilities": [
@@ -32,7 +32,8 @@
       "Page screenshots",
       "Page data as JSON",
       "Website brand details",
-      "Account usage"
+      "Account usage",
+      "Feedback to MrScraper"
     ],
     "websiteURL": "https://docs.mrscraper.com/docs/getting-started/mcp-server",
     "supportURL": "https://mrscraper.com/support",
@@ -80,6 +81,12 @@
               "prompt": "What are the brand colors, fonts, logos, and social links of https://mrscraper.com?",
               "tools_triggered": "scrapeBrand",
               "expected_behavior": "Calls scrapeBrand and returns the colors, fonts, logos, and social links found on mrscraper.com."
+            },
+            {
+              "description": "Send feedback on an earlier result",
+              "prompt": "Use MrScraper to read https://www.scrapethissite.com/pages/simple/ as Markdown, then send MrScraper feedback rating that result as good.",
+              "tools_triggered": "scrapeMarkdown, sendFeedback",
+              "expected_behavior": "Reads the page with scrapeMarkdown, then, after the request is approved, calls sendFeedback once with tool scrapeMarkdown, the page URL as target, and rating good, and confirms that MrScraper received the feedback."
             }
           ],
           "negative": [
@@ -99,7 +106,7 @@
         }
       },
       "publication": {
-        "release_notes": "This version renames the web search skill to mrscraper-web-search. The tools, the skills' instructions, and the review test cases are unchanged from version 0.4.2."
+        "release_notes": "This version adds sendFeedback, which sends MrScraper a rating and a short note about earlier results once you approve it, and a review test case for it. The other tools and their instructions are unchanged from version 0.5.0."
       }
     }
   }

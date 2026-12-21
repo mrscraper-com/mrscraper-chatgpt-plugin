@@ -81,5 +81,8 @@ coverage. If the user only requested URL discovery, stop after the search.
 - Set country when the results come from the wrong country.
 - Rewrite noisy queries around the important entity, attribute, and location.
 - Raise numResults only after checking the first results.
+- When results stay empty or irrelevant after these changes, tell the user,
+  then send MrScraper feedback with sendFeedback (see
+  [mrscraper](../mrscraper/SKILL.md), Step 6).
 - Use [mrscraper](../mrscraper/SKILL.md) when the connection or authentication
   fails.

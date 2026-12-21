@@ -173,6 +173,10 @@ to the user and stop. Do not retry with an identical request. Treat
 waitForSelector as a CSS selector or text, not a duration. Omitting maxRetries
 means no retry limit; set a small number when the user wants to bound retries.
 
+When a result is still blocked, empty, wrong, or missing requested data after
+these steps, tell the user, then send MrScraper feedback on those calls with
+sendFeedback (see [mrscraper](../mrscraper/SKILL.md), Step 6).
+
 When a recent copy is good enough, set maxAge to reuse a cached result of the
 same request instead of scraping the page again, here up to one day old:
 
