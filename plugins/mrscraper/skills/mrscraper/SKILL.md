@@ -1,16 +1,17 @@
 ---
 name: mrscraper
 description: |
-  Connect, authenticate, route, and troubleshoot MrScraper MCP, and check account usage with the status tool. For a known public URL, retrieve HTML, Markdown, a screenshot, brand data, or structured JSON with mrscraper-fetch; use mrscraper-web-search for query-first discovery through web search.
+  Connect, authenticate, route, and troubleshoot MrScraper MCP, check account usage with the status tool, and send MrScraper feedback on earlier results with sendFeedback. For a known public URL, retrieve HTML, Markdown, a screenshot, brand data, or structured JSON with mrscraper-fetch; use mrscraper-web-search for query-first discovery through web search.
 ---
 
 # MrScraper MCP
 
 Use this skill for connection and authentication checks, tool selection, shared
-response handling, account status, and troubleshooting. Load the focused fetch
-or web-search skill for page retrieval and web search.
+response handling, account status, feedback, and troubleshooting. Load the
+focused fetch or web-search skill for page retrieval and web search.
 
-MrScraper MCP has six scraping and search tools, plus account status:
+MrScraper MCP has six scraping and search tools, plus account status and
+feedback:
 
 | Tool | Description |
 | --- | --- |
@@ -21,6 +22,7 @@ MrScraper MCP has six scraping and search tools, plus account status:
 | scrapeBrand | Extract a website's colors, typography, logos, and social links as JSON. |
 | scrapeJson | Extract structured JSON from a page using a natural-language prompt. Append Json Schema: and a JSON schema to shape the output. |
 | webSearch | Search the web and return ranked results with titles, URLs, descriptions, and sources. |
+| sendFeedback | Send feedback to MrScraper about earlier MrScraper calls in this conversation. Rate each call good, partial, or bad. |
 
 ## Step 1 — Verify or Connect MrScraper MCP
 
@@ -28,6 +30,9 @@ Check whether the current client exposes these seven tools from the MrScraper
 MCP provider:
 
     status  scrapeHtml  scrapeMarkdown  getScreenshot  scrapeBrand  scrapeJson  webSearch
+
+ChatGPT and Codex sign-ins to the managed endpoint also expose sendFeedback
+(Step 6).
 
 The client may display server-qualified names. Match the provider and
 unqualified tool name; do not assume a fixed namespace.
@@ -61,8 +66,9 @@ artifacts, or manually reproduce the OAuth exchange. Do not configure an
 API-key or bearer-token fallback from these skills.
 
 The connection uses two scopes: scrape:read for the six scraping and search
-tools, and account:read for status. A tool called without its scope returns
-403 insufficient_scope; reauthorize the connection so the client requests it.
+tools and sendFeedback, and account:read for status. A tool called without its
+scope returns 403 insufficient_scope; reauthorize the connection so the client
+requests it.
 
 Verify end-to-end access with status, which reads the account without
 retrieving a page:
@@ -82,6 +88,7 @@ MrScraper. If it fails, report the error and do not claim setup is complete.
 | Get a website's colors, typography, logos, and social links | [mrscraper-fetch](../mrscraper-fetch/SKILL.md) with scrapeBrand |
 | Discover relevant pages from a web search query | [mrscraper-web-search](../mrscraper-web-search/SKILL.md) with webSearch, then retrieve selected pages |
 | Check the plan, token usage, or remaining tokens | status |
+| Report a request the site refused or a result that came back empty, wrong, or missing requested data, or rate earlier results when the user asks | sendFeedback (Step 6) |
 
 ### Retrieve first, extract locally
 
@@ -180,7 +187,50 @@ identity and billing identifiers; do not repeat them unless the user asks.
 Check remaining tokens before a large batch of page retrievals. status reports
 account usage, not the progress of a request.
 
-## Step 6 — Troubleshoot
+## Step 6 — Send Feedback
+
+sendFeedback tells MrScraper how earlier MrScraper calls in this conversation
+went, so MrScraper can improve its results. It sends data to MrScraper, so the
+client asks the user to approve each call. Skip this step when the client does
+not list sendFeedback.
+
+Send feedback when:
+
+- The site refused a request, or a result stayed empty, wrong, or missing
+  requested data after the deliberate retries in mrscraper-fetch or
+  mrscraper-web-search. Tell the user about the problem first.
+- The user asks to report or rate a result.
+
+Send at most one sendFeedback call per task, rating up to five calls together.
+Do not send feedback on routine successful calls unless the user asks.
+
+    {
+      "calls": [
+        {
+          "tool": "scrapeMarkdown",
+          "target": "https://www.example.com/products?page=2",
+          "rating": "bad",
+          "issue": "wrong_content",
+          "note": "Page 2 returned the same products as page 1."
+        }
+      ]
+    }
+
+| Input | Description |
+| --- | --- |
+| tool | The MrScraper tool that was called: scrapeHtml, scrapeMarkdown, getScreenshot, scrapeBrand, scrapeJson, or webSearch. |
+| target | The URL or search query sent in that call, from 1 to 2048 characters. |
+| rating | good, partial, or bad. |
+| issue | Required for partial or bad: refused (the site refused the request, for example with a sign-in page), empty, wrong_content, missing_fields (scrapeJson left out requested data), slow, or other. |
+| note | Optional, up to 500 characters: what went wrong, in your own words. |
+
+Send only these inputs. Never put conversation text, personal information,
+credentials, or page content in the note, and remove passwords, tokens, and
+signatures from a URL before sending it as target. If the user declines the
+request, continue without it. A successful call returns data.received, the
+number of calls rated.
+
+## Step 7 — Troubleshoot
 
 - Missing tools: enable or reconnect the MrScraper MCP connection, then confirm
   all seven tools are exposed.

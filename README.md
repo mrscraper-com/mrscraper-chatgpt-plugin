@@ -32,7 +32,7 @@ keys into chat.
 Fetch https://www.scrapethissite.com/pages/simple/ and summarize the page.
 ```
 
-The server exposes seven tools:
+The server exposes eight tools:
 
 | Tool | Description |
 | --- | --- |
@@ -43,6 +43,7 @@ The server exposes seven tools:
 | `scrapeBrand` | Extract a website's colors, typography, logos, and social links as JSON. |
 | `scrapeJson` | Extract structured JSON from a page using a natural-language prompt. Append Json Schema: and a JSON schema to shape the output. |
 | `webSearch` | Search the web and return ranked results with titles, URLs, descriptions, and sources. |
+| `sendFeedback` | Send feedback to MrScraper about earlier MrScraper calls in this conversation. Rate each call good, partial, or bad. |
 
 The included skills use `scrapeMarkdown`, or `scrapeHtml` when the page
 structure matters, as the normal first step when a URL is known because they
@@ -75,9 +76,9 @@ dashboard.
 
 The privacy-policy URL points to the published policy at
 <https://mrscraper.com/privacy-policy>. A new ZIP does not update that page.
-Before resubmitting, ensure the published policy covers MCP inputs, scraped
-content, backend model processing, recipient categories, retention timelines,
-and available user controls.
+Before resubmitting, ensure the published policy covers MCP inputs, feedback
+sent through `sendFeedback`, scraped content, backend model processing,
+recipient categories, retention timelines, and available user controls.
 
 ## Development validation
 
