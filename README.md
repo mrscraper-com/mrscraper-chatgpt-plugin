@@ -32,7 +32,7 @@ keys into chat.
 Fetch https://www.scrapethissite.com/pages/simple/ and summarize the page.
 ```
 
-The server exposes eight tools:
+The server exposes ten tools:
 
 | Tool | Description |
 | --- | --- |
@@ -44,6 +44,8 @@ The server exposes eight tools:
 | `scrapeJson` | Extract structured JSON from a page using a natural-language prompt. Append Json Schema: and a JSON schema to shape the output. |
 | `webSearch` | Search the web and return ranked results with titles, URLs, descriptions, and sources. |
 | `sendFeedback` | Send feedback to MrScraper about earlier MrScraper calls in this conversation. Rate each call good, partial, or bad. |
+| `enrichPerson` | Find a person's professional profile, verified work email, and phone numbers from a LinkedIn profile URL, an email, or a full name with a company. |
+| `enrichCompany` | Find a company's firmographic data from its domain, name, or LinkedIn page. |
 
 The included skills use `scrapeMarkdown`, or `scrapeHtml` when the page
 structure matters, as the normal first step when a URL is known because they
@@ -83,7 +85,9 @@ dashboard.
 The privacy-policy URL points to the published policy at
 <https://mrscraper.com/privacy-policy>. A new ZIP does not update that page.
 Before resubmitting, ensure the published policy covers MCP inputs, feedback
-sent through `sendFeedback`, scraped content, backend model processing,
+sent through `sendFeedback`, the professional contact and company data
+returned by `enrichPerson` and `enrichCompany` and the third-party enrichment
+provider that supplies it, scraped content, backend model processing,
 recipient categories, retention timelines, and available user controls.
 
 ## Development validation

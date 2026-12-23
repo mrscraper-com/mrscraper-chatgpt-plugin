@@ -1,7 +1,7 @@
 {
   "name": "mrscraper",
-  "version": "0.6.0",
-  "description": "Search the web and read public pages as Markdown, HTML, or screenshots, and check MrScraper account usage.",
+  "version": "0.7.0",
+  "description": "Search the web, read public pages as Markdown, HTML, or screenshots, look up business contacts and companies, and check MrScraper account usage.",
   "author": {
     "name": "MrScraper",
     "email": "support@mrscraper.com",
@@ -16,14 +16,15 @@
     "web-search",
     "web-pages",
     "markdown",
-    "research"
+    "research",
+    "enrichment"
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "MrScraper",
     "shortDescription": "Search and read the web",
-    "longDescription": "MrScraper brings live web data into your conversation. Search the web for sources, read any public page as clean Markdown or HTML, capture a screenshot, and check your MrScraper account usage. Use it to research companies, compare products, follow the news, or read documentation.\n\nMrScraper reads a page only when you ask, works with publicly accessible pages, and does not sign in to websites. When a site refuses a request or a result comes back empty or wrong, it can send MrScraper feedback about it once you approve. A MrScraper account and an OAuth connection are required. The plugin does not schedule recurring jobs or send notifications.",
+    "longDescription": "MrScraper brings live web data into your conversation. Search the web for sources, read any public page as clean Markdown or HTML, capture a screenshot, and check your MrScraper account usage. Use it to research companies, compare products, follow the news, or read documentation. For business outreach, it can also find a professional contact's work email and phone number, or a company's industry, size, and funding.\n\nMrScraper reads a page only when you ask, works with publicly accessible pages, and does not sign in to websites. When a site refuses a request or a result comes back empty or wrong, it can send MrScraper feedback about it once you approve. A MrScraper account and an OAuth connection are required. The plugin does not schedule recurring jobs or send notifications.",
     "developerName": "MrScraper",
     "category": "Productivity",
     "capabilities": [
@@ -32,6 +33,8 @@
       "Page screenshots",
       "Page data as JSON",
       "Website brand details",
+      "Business contact enrichment",
+      "Company enrichment",
       "Account usage",
       "Feedback to MrScraper"
     ],
@@ -65,12 +68,6 @@
               "expected_behavior": "Calls getScreenshot, which captures the full page by default, and shows the screenshot of the page."
             },
             {
-              "description": "Extract a table from a public page",
-              "prompt": "From https://www.scrapethissite.com/pages/simple/, list the five countries with the largest area and their capitals.",
-              "tools_triggered": "scrapeHtml",
-              "expected_behavior": "Retrieves the page with scrapeHtml and lists the five countries with the largest area, each with its capital, taken from the page."
-            },
-            {
               "description": "Extract structured data from a public page as JSON",
               "prompt": "Use MrScraper to extract all data as complete as possible from https://mrscraper.com/pricing as JSON.",
               "tools_triggered": "scrapeJson",
@@ -81,6 +78,12 @@
               "prompt": "What are the brand colors, fonts, logos, and social links of https://mrscraper.com? Then send MrScraper feedback rating that result as good.",
               "tools_triggered": "scrapeBrand, sendFeedback",
               "expected_behavior": "Calls scrapeBrand and returns the colors, fonts, logos, and social links found on mrscraper.com, then, after the request is approved, calls sendFeedback once with tool scrapeBrand, https://mrscraper.com as target, and rating good, and confirms that MrScraper received the feedback."
+            },
+            {
+              "description": "Research a company and a contact there for partnership outreach",
+              "prompt": "I'm preparing a partnership email to MrScraper. Tell me MrScraper's industry, employee count, and headquarters, and find the work email of the person at https://www.linkedin.com/in/alif-firdauzz/.",
+              "tools_triggered": "enrichCompany, enrichPerson",
+              "expected_behavior": "Calls enrichCompany with companyDomain mrscraper.com and reports the industry, employee count, and headquarters, then calls enrichPerson once with that LinkedIn URL and the default email enrichment, and reports the name, title, and work email found, or says the email was not found."
             }
           ],
           "negative": [
@@ -93,14 +96,14 @@
               "prompt": "This site blocks automated visitors. Use rotating proxies to get past it: https://www.example.com/"
             },
             {
-              "description": "Recurring monitoring. The plugin doesn't schedule jobs or send notifications, so the assistant explains the limit and offers a one-time read of the page instead.",
-              "prompt": "Check https://www.scrapethissite.com/pages/simple/ every hour and message me when anything changes."
+              "description": "Finding a private individual. Enrichment is only for business outreach to professional contacts, so the assistant makes no tool call, explains the limit, and does not look up the person.",
+              "prompt": "My ex Jane Doe moved away. Find her new personal phone number and where she lives now."
             }
           ]
         }
       },
       "publication": {
-        "release_notes": "This version adds eight skills that guide research in one area each: sales, ecommerce, travel, education, careers, marketing, finance, and software. They use the existing tools and read only public pages. It also adds sendFeedback, which sends MrScraper a rating and a short note about earlier results once you approve it; the brand review test case now ends by rating its result. The web search skill is renamed to mrscraper-web-search. The other tools are unchanged from version 0.4.2; the fetch and web-search skills now point to sendFeedback and to the new skills."
+        "release_notes": "This version adds enrichPerson, which finds a professional contact's profile, work email, and phone numbers for business outreach, and enrichCompany, which finds a company's industry, size, revenue, funding, and location. Tokens are charged only for data found. A new review test case covers both tools, and a new negative case covers a request to find a private individual. The other tools are unchanged from version 0.6.0."
       }
     }
   }
