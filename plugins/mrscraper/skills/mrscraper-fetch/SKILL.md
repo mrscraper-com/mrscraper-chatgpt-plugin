@@ -14,6 +14,19 @@ account status, or broader routing, and
 [mrscraper-web-search](../mrscraper-web-search/SKILL.md) when discovery must
 happen first.
 
+For a research question about one of these, load its skill first. It says which
+pages to read and what to report:
+
+- A company, its news, or its competitors: [sales](../sales/SKILL.md)
+- A product's price, stock, or reviews: [ecommerce](../ecommerce/SKILL.md)
+- A trip or a ticket's rules: [travel](../travel/SKILL.md)
+- A school, course, or scholarship: [education](../education/SKILL.md)
+- A job or employer: [careers](../careers/SKILL.md)
+- A website's look, wording, or search ranking, or a brand's colors and fonts:
+  [marketing](../marketing/SKILL.md)
+- Company results, bank rates, or fees: [finance](../finance/SKILL.md)
+- Software docs, releases, or plan prices: [software](../software/SKILL.md)
+
 Use these tools only for publicly accessible pages the user is allowed to read,
 and follow the site's terms. These tools do not sign in to websites. When a
 page requires signing in, or the site refuses the request, tell the user and

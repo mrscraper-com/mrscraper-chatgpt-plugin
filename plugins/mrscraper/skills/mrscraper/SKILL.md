@@ -82,6 +82,7 @@ MrScraper. If it fails, report the error and do not claim setup is complete.
 
 | User outcome | MCP tool or skill |
 | --- | --- |
+| Research a company, product, trip, school, job, website or brand, company results, or software | The matching skill: [sales](../sales/SKILL.md), [ecommerce](../ecommerce/SKILL.md), [travel](../travel/SKILL.md), [education](../education/SKILL.md), [careers](../careers/SKILL.md), [marketing](../marketing/SKILL.md), [finance](../finance/SKILL.md), or [software](../software/SKILL.md) |
 | Read, summarize, or preserve a known public page | [mrscraper-fetch](../mrscraper-fetch/SKILL.md) with scrapeMarkdown, or scrapeHtml when the page structure matters |
 | Capture what a page looks like | [mrscraper-fetch](../mrscraper-fetch/SKILL.md) with getScreenshot, or scrapeHtml with a screenshot when the HTML is needed too |
 | Extract specific fields from a page as JSON | [mrscraper-fetch](../mrscraper-fetch/SKILL.md) with scrapeJson, or local extraction from retrieved content |
@@ -255,4 +256,6 @@ Use another tool for:
 - Parsing local PDFs, documents, spreadsheets, or other files.
 - Recurring monitoring, notifications, or scheduling.
 
-Explain the boundary and continue with any supported portion of the task.
+When a request needs one of these, explain the boundary and offer the closest
+thing MrScraper can do, without calling a tool for it until the user agrees.
+Continue with the parts of the request that do not depend on it.
