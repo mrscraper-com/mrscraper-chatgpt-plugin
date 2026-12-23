@@ -267,10 +267,14 @@ linkedinId:
 
 It costs 100 tokens when the company is found and nothing otherwise.
 
-data.data holds the record; a field that was not found is null. A 404 means
-the company was not found, 422 means the lookup could not be completed for the
-input, and 429 means too many lookups right now: wait before retrying once.
-Report what was found and say which requested fields came back empty.
+data.data holds the record; a field that was not found is null. A 400 means
+the input is incomplete, and costs nothing. A 404 means the company was not
+found, 422 means the lookup could not be completed for the input, and 429 means
+too many lookups right now: wait before retrying once. A 504 means the person
+lookup is still running: retry the same request once a little later to get its
+result without paying for a new lookup. A 503 means enrichment is temporarily
+unavailable. Report what was found and say which requested fields came back
+empty.
 
 ## Step 8 — Troubleshoot
 
