@@ -12,6 +12,19 @@ and return ranked results with titles, URLs, descriptions, and sources. Use
 [mrscraper](../mrscraper/SKILL.md) for connection troubleshooting, account
 status, or broader routing.
 
+For a research question about one of these, load its skill first. It says which
+pages to read and what to report:
+
+- A company, its news, or its competitors: [sales](../sales/SKILL.md)
+- A product's price, stock, or reviews: [ecommerce](../ecommerce/SKILL.md)
+- A trip or a ticket's rules: [travel](../travel/SKILL.md)
+- A school, course, or scholarship: [education](../education/SKILL.md)
+- A job or employer: [careers](../careers/SKILL.md)
+- A website's look, wording, or search ranking, or a brand's colors and fonts:
+  [marketing](../marketing/SKILL.md)
+- Company results, bank rates, or fees: [finance](../finance/SKILL.md)
+- Software docs, releases, or plan prices: [software](../software/SKILL.md)
+
 ## Step 1 — Build the Query
 
 Pass the query text in query. Include the important entity, attribute,

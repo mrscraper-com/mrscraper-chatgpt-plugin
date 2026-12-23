@@ -100,7 +100,7 @@
         }
       },
       "publication": {
-        "release_notes": "This version adds sendFeedback, which sends MrScraper a rating and a short note about earlier results once you approve it; the brand review test case now ends by rating its result. It also renames the web search skill to mrscraper-web-search. The other tools are unchanged from version 0.4.2; the fetch and web-search skills now point to sendFeedback."
+        "release_notes": "This version adds eight skills that guide research in one area each: sales, ecommerce, travel, education, careers, marketing, finance, and software. They use the existing tools and read only public pages. It also adds sendFeedback, which sends MrScraper a rating and a short note about earlier results once you approve it; the brand review test case now ends by rating its result. The web search skill is renamed to mrscraper-web-search. The other tools are unchanged from version 0.4.2; the fetch and web-search skills now point to sendFeedback and to the new skills."
       }
     }
   }

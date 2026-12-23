@@ -51,6 +51,12 @@ preserve the page response for flexible agent-led analysis. The skills read
 only public pages the user is allowed to read, never sign in to websites, and
 stop and tell the user when a site refuses the request or requires signing in.
 
+Eight of the skills guide research in one area each: `sales`, `ecommerce`,
+`travel`, `education`, `careers`, `marketing`, `finance`, and `software`. They
+say which pages to read and what to report, and keep a request to 3 searches
+and 12 pages unless the user agrees to more. All eight end with the same "For
+every answer" section, so change it in all of them together.
+
 ## Contents
 
 - `plugins/mrscraper/.codex-plugin/plugin.json`: ChatGPT/Codex plugin manifest
