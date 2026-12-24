@@ -6,9 +6,11 @@ description: |
 
 # Sales Research with MrScraper
 
-Research companies, not people. Name a company's published leadership when it
-matters, and link its public contact page. Do not collect personal emails,
-phone numbers, or profiles.
+Research companies first. Name a company's published leadership when it
+matters, and link its public contact page. When the user needs one person's
+work contact for outreach, use enrichPerson if the client lists it (see
+[mrscraper](../mrscraper/SKILL.md), Step 7). Do not collect personal emails,
+phone numbers, or profiles from web pages.
 
 ## Brief before a call
 

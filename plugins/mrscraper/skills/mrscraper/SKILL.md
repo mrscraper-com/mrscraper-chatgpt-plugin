@@ -1,17 +1,17 @@
 ---
 name: mrscraper
 description: |
-  Connect, authenticate, route, and troubleshoot MrScraper MCP, check account usage with the status tool, and send MrScraper feedback on earlier results with sendFeedback. For a known public URL, retrieve HTML, Markdown, a screenshot, brand data, or structured JSON with mrscraper-fetch; use mrscraper-web-search for query-first discovery through web search.
+  Connect, authenticate, route, and troubleshoot MrScraper MCP, check account usage with the status tool, send MrScraper feedback on earlier results with sendFeedback, and look up a professional contact or a company with enrichPerson and enrichCompany. For a known public URL, retrieve HTML, Markdown, a screenshot, brand data, or structured JSON with mrscraper-fetch; use mrscraper-web-search for query-first discovery through web search.
 ---
 
 # MrScraper MCP
 
 Use this skill for connection and authentication checks, tool selection, shared
-response handling, account status, feedback, and troubleshooting. Load the
-focused fetch or web-search skill for page retrieval and web search.
+response handling, account status, feedback, enrichment, and troubleshooting.
+Load the focused fetch or web-search skill for page retrieval and web search.
 
-MrScraper MCP has six scraping and search tools, plus account status and
-feedback:
+MrScraper MCP has six scraping and search tools, two enrichment tools, plus
+account status and feedback:
 
 | Tool | Description |
 | --- | --- |
@@ -23,6 +23,8 @@ feedback:
 | scrapeJson | Extract structured JSON from a page using a natural-language prompt. Append Json Schema: and a JSON schema to shape the output. |
 | webSearch | Search the web and return ranked results with titles, URLs, descriptions, and sources. |
 | sendFeedback | Send feedback to MrScraper about earlier MrScraper calls in this conversation. Rate each call good, partial, or bad. |
+| enrichPerson | Find a person's professional profile, verified work email, and phone numbers from a LinkedIn profile URL, an email, or a full name with a company. |
+| enrichCompany | Find a company's firmographic data from its domain, name, or LinkedIn page. |
 
 ## Step 1 — Verify or Connect MrScraper MCP
 
@@ -32,7 +34,7 @@ MCP provider:
     status  scrapeHtml  scrapeMarkdown  getScreenshot  scrapeBrand  scrapeJson  webSearch
 
 ChatGPT and Codex sign-ins to the managed endpoint also expose sendFeedback
-(Step 6).
+(Step 6) and enrichPerson and enrichCompany (Step 7).
 
 The client may display server-qualified names. Match the provider and
 unqualified tool name; do not assume a fixed namespace.
@@ -66,9 +68,9 @@ artifacts, or manually reproduce the OAuth exchange. Do not configure an
 API-key or bearer-token fallback from these skills.
 
 The connection uses two scopes: scrape:read for the six scraping and search
-tools and sendFeedback, and account:read for status. A tool called without its
-scope returns 403 insufficient_scope; reauthorize the connection so the client
-requests it.
+tools, sendFeedback, and the two enrichment tools, and account:read for
+status. A tool called without its scope returns 403 insufficient_scope;
+reauthorize the connection so the client requests it.
 
 Verify end-to-end access with status, which reads the account without
 retrieving a page:
@@ -90,6 +92,8 @@ MrScraper. If it fails, report the error and do not claim setup is complete.
 | Discover relevant pages from a web search query | [mrscraper-web-search](../mrscraper-web-search/SKILL.md) with webSearch, then retrieve selected pages |
 | Check the plan, token usage, or remaining tokens | status |
 | Report a request the site refused or a result that came back empty, wrong, or missing requested data, or rate earlier results when the user asks | sendFeedback (Step 6) |
+| Find a professional contact's work email, phone number, or profile for business outreach | enrichPerson (Step 7) |
+| Get a company's industry, size, revenue, funding, or location | enrichCompany (Step 7) |
 
 ### Retrieve first, extract locally
 
@@ -231,7 +235,48 @@ signatures from a URL before sending it as target. If the user declines the
 request, continue without it. A successful call returns data.received, the
 number of calls rated.
 
-## Step 7 — Troubleshoot
+## Step 7 — Enrich People and Companies
+
+enrichPerson and enrichCompany look up business contact and company data.
+Skip this step when the client does not list them.
+
+enrichPerson takes one identifier, in order of precision:
+
+    { "linkedinUrl": "https://www.linkedin.com/in/username/" }
+    { "email": "jane@example.com" }
+    { "fullName": "Jane Doe", "companyDomain": "example.com" }
+
+fullName needs company or companyDomain too. enrichment chooses what to find:
+profile (name, title, company, and location; 50 tokens), email (the default:
+profile plus a verified work email; 100 tokens), phone (profile plus phone
+numbers; 250 tokens), or full (email and phone; 350 tokens). Tokens are charged
+only for data found.
+
+Use enrichPerson only for the business purpose the user states, such as sales,
+recruiting, or partnership outreach to a professional contact. Ask for the
+least data the task needs: keep the email default and request phone or full
+only when the user asks for a phone number. Do not use it to locate, track, or
+profile a private individual, to find a home address or personal contact
+details, or for anyone the user describes as a personal acquaintance; explain
+the limit and make no call.
+
+enrichCompany takes companyDomain (most precise), companyName, linkedinSlug, or
+linkedinId:
+
+    { "companyDomain": "example.com" }
+
+It costs 100 tokens when the company is found and nothing otherwise.
+
+data.data holds the record; a field that was not found is null. A 400 means
+the input is incomplete, and costs nothing. A 404 means the company was not
+found, 422 means the lookup could not be completed for the input, and 429 means
+too many lookups right now: wait before retrying once. A 504 means the person
+lookup is still running: retry the same request once a little later to get its
+result without paying for a new lookup. A 503 means enrichment is temporarily
+unavailable. Report what was found and say which requested fields came back
+empty.
+
+## Step 8 — Troubleshoot
 
 - Missing tools: enable or reconnect the MrScraper MCP connection, then confirm
   all seven tools are exposed.
