@@ -103,7 +103,7 @@
         }
       },
       "publication": {
-        "release_notes": "This version adds enrichPerson, which finds a professional contact's profile, work email, and phone numbers for business outreach, and enrichCompany, which finds a company's industry, size, revenue, funding, and location. Tokens are charged only for data found. A new review test case covers both tools, and a new negative case covers a request to find a private individual. The other tools are unchanged from version 0.6.0."
+        "release_notes": "This version adds enrichPerson, which finds a professional contact's profile, work email, and phone numbers for business outreach, and enrichCompany, which finds a company's industry, size, revenue, funding, and location. Tokens are charged only for data found. It also adds sendFeedback, which sends MrScraper a rating and a short note about earlier results once you approve it, and eight skills that guide research in one area each: sales, ecommerce, travel, education, careers, marketing, finance, and software. The web search skill is renamed to mrscraper-web-search. In the review test cases, the brand case now ends by rating its result, and new cases cover the two lookups and a request to find a private individual. The tools from version 0.4.2 are unchanged, except that webSearch's description no longer calls its results ranked."
       }
     }
   }

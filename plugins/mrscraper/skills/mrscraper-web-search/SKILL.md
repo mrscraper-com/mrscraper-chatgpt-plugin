@@ -8,7 +8,7 @@ description: |
 
 Use the webSearch tool supplied by the MrScraper MCP server when a task begins
 with a search query rather than a known target URL. webSearch: Search the web
-and return ranked results with titles, URLs, descriptions, and sources. Use
+and return titles, URLs, descriptions, and sources. Use
 [mrscraper](../mrscraper/SKILL.md) for connection troubleshooting, account
 status, or broader routing.
 
@@ -72,7 +72,7 @@ OAuth 2.1 connection and is never a tool input.
 
 The complete response envelope is available in MCP structuredContent and as
 formatted JSON text. Prefer structuredContent. Check isError, error, and
-status_code before using data. The results are a ranked list in data.data;
+status_code before using data. The results are a list in data.data;
 each result has rank, title, url, description, and source.
 
 When the user requests a search artifact, save the successful data or full

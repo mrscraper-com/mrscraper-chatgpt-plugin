@@ -21,7 +21,7 @@ account status and feedback:
 | getScreenshot | Capture a base64 PNG screenshot of the full page, the top viewport, or a custom viewport size. Browser rendering is always enabled. |
 | scrapeBrand | Extract a website's colors, typography, logos, and social links as JSON. |
 | scrapeJson | Extract structured JSON from a page using a natural-language prompt. Append Json Schema: and a JSON schema to shape the output. |
-| webSearch | Search the web and return ranked results with titles, URLs, descriptions, and sources. |
+| webSearch | Search the web and return titles, URLs, descriptions, and sources. |
 | sendFeedback | Send feedback to MrScraper about earlier MrScraper calls in this conversation. Rate each call good, partial, or bad. |
 | enrichPerson | Find a person's professional profile, verified work email, and phone numbers from a LinkedIn profile URL, an email, or a full name with a company. |
 | enrichCompany | Find a company's firmographic data from its domain, name, or LinkedIn page. |
